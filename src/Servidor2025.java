@@ -1,4 +1,3 @@
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -31,23 +30,27 @@ public class Servidor2025 {
                 int intentoCliente;
                 try {
                     intentoCliente = Integer.parseInt(entrada);
+                    if (intentoCliente < 1 || intentoCliente > 10) {
+                        escritor.println("Número fuera de rango. Ingresa un número entre 1 y 10.");
+                        continue;
+                    }
+                    intentos++;
+                    if (intentoCliente == numeroSecreto) {
+                        escritor.println("¡Felicidades! Has adivinado el número.");
+                        adivinado = true;
+                        break;
+                    } else if (intentoCliente < numeroSecreto) {
+                        escritor.println("El número es mayor.");
+                    } else {
+                        escritor.println("El número es menor.");
+                    }
+
                 } catch (NumberFormatException e) {
                     escritor.println("Entrada inválida. Por favor, ingresa un número entre 1 y 10.");
-                    continue;
-                }
 
-                intentos++;
-
-                if (intentoCliente == numeroSecreto) {
-                    escritor.println("¡Felicidades! Has adivinado el número.");
-                    adivinado = true;
-                    break;
-                } else if (intentoCliente < numeroSecreto) {
-                    escritor.println("El número es mayor.");
-                } else {
-                    escritor.println("El número es menor.");
                 }
             }
+
 
             if (!adivinado) {
                 escritor.println("Se acabaron los intentos. El número era: " + numeroSecreto);

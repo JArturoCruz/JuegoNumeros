@@ -23,11 +23,19 @@ public class Cliente2025 {
                 respuesta = lector.readLine();
                 System.out.println("Servidor: " + respuesta);
 
+                // Verifica si el servidor indica que la entrada fue inválida
+                boolean entradaInvalida = respuesta.contains("Entrada inválida")
+                        || respuesta.contains("Número fuera de rango");
+
+                // Solo aumenta intentos si la entrada fue válida
+                if (!entradaInvalida) {
+                    intentos++;
+                }
+
+                // Si el servidor termina el juego, rompemos el bucle
                 if (respuesta.contains("Felicidades") || respuesta.contains("Se acabaron")) {
                     break;
                 }
-
-                intentos++;
             }
 
             salida.close();
